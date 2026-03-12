@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imperio Agéntico — Tu equipo de agentes IA. Instalado. Corriendo. 24/7.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0A0A0A;
+      --bg2: #111111;
+      --bg3: #161616;
+      --border: rgba(255,255,255,0.07);
+      --border-bright: rgba(255,255,255,0.14);
+      --text: #F0EDE8;
+      --text-muted: rgba(240,237,232,0.45);
+      --text-sub: rgba(240,237,232,0.65);
+      --accent: #E8E0D0;
+      --gold: #C9A96E;
+      --gold-dim: rgba(201,169,110,0.15);
+      --red: #D94F3D;
+      --font-display: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(201,169,110,0.3); border-radius: 2px; }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0) 100%);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-cta:hover { color: var(--text); }
+
+    section {
+      position: relative;
+      padding: 120px 40px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .label {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      opacity: 0.85;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .gold-line {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 32px;
+      opacity: 0.6;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 100px;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 28px; height: 1px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    .hero-headline {
+      font-size: clamp(48px, 6vw, 82px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      margin-bottom: 28px;
+      color: var(--text);
+    }
+    .hero-headline em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .role-cycle {
+      display: inline-block;
+      color: var(--gold);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .role-cycle.fade-out { opacity: 0; transform: translateY(-12px); }
+    .role-cycle.fade-in  { opacity: 1; transform: translateY(0); }
+
+    .hero-sub {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--text-sub);
+      margin-bottom: 44px;
+      max-width: 440px;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: #0A0A0A;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 16px 32px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 48px rgba(201,169,110,0.25);
+      opacity: 0.92;
+    }
+
+    .hero-spots {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .spots-dot {
+      width: 6px; height: 6px;
+      background: var(--red);
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ─── AGENT VISUAL ─── */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      min-height: 400px;
+    }
+
+    .agent-hub {
+      position: relative;
+      width: 340px;
+      height: 340px;
+    }
+
+    .hub-center {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px; height: 80px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(201,169,110,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      z-index: 2;
+      box-shadow: 0 0 40px rgba(201,169,110,0.15), 0 0 80px rgba(201,169,110,0.06);
+    }
+
+    .hub-ring {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      animation: ringPulse 4s ease-in-out infinite;
+    }
+    .hub-ring-1 { width: 140px; height: 140px; animation-delay: 0s; }
+    .hub-ring-2 { width: 220px; height: 220px; animation-delay: -1.3s; }
+    .hub-ring-3 { width: 310px; height: 310px; animation-delay: -2.6s; }
+
+    @keyframes ringPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.08; }
+    }
+
+    .agent-card {
+      position: absolute;
+      background: rgba(17,17,17,0.96);
+      border: 1px solid var(--border-bright);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-sub);
+      backdrop-filter: blur(12px);
+      white-space: nowrap;
+      z-index: 3;
+    }
+    .agent-card span { color: var(--gold); }
+    .agent-card .adot {
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      margin-right: 6px;
+      background: #00FF88;
+      animation: pulse 2s infinite;
+    }
+    .agent-card .adot.yellow { background: var(--gold); }
+
+    .agent-card-1 { top: 12px; left: 50%; transform: translateX(-50%); animation: float1 6s ease-in-out infinite; }
+    .agent-card-2 { top: 50%; right: 0; transform: translateY(-50%); animation: float2 7s ease-in-out infinite; }
+    .agent-card-3 { bottom: 12px; left: 50%; transform: translateX(-50%); animation: float3 5.5s ease-in-out infinite; }
+    .agent-card-4 { top: 50%; left: 0; transform: translateY(-50%); animation: float4 6.5s ease-in-out infinite; }
+
+    @keyframes float1 { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-8px)} }
+    @keyframes float2 { 0%,100%{transform:translateY(-50%) translateX(0)} 50%{transform:translateY(-50%) translateX(6px)} }
+    @keyframes float3 { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+    @keyframes float4 { 0%,100%{transform:translateY(-50%) translateX(0)} 50%{transform:translateY(-50%) translateX(-6px)} }
+
+    /* ─── PAIN GRID ─── */
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 48px;
+    }
+
+    .pain-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--bg2);
+      padding: 32px 28px;
+      transition: background 0.2s;
+    }
+    .pain-item:hover { background: var(--bg3); }
+    .pain-item--highlight {
+      background: rgba(201,169,110,0.06);
+      border: 1px solid rgba(201,169,110,0.15);
+    }
+    .pain-item--highlight:hover { background: rgba(201,169,110,0.09); }
+    .pain-item--highlight strong { color: var(--gold) !important; }
+    .pain-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; width: 32px; text-align: center; }
+    .pain-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .pain-item p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+    /* ─── PROBLEM ─── */
+    #problem { background: var(--bg); border-top: 1px solid var(--border); }
+    .problem-headline {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.035em;
+      max-width: 640px;
+    }
+    .problem-headline em { font-style: normal; color: var(--gold); }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-top: 60px;
+    }
+    .problem-card {
+      padding: 48px 40px;
+      background: var(--bg2);
+      position: relative;
+      overflow: hidden;
+    }
+    .problem-card.wrong { opacity: 0.6; }
+    .card-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid;
+      padding: 5px 10px;
+      margin-bottom: 20px;
+      border-radius: 2px;
+    }
+    .problem-card.wrong .card-tag { color: var(--text-muted); border-color: rgba(255,255,255,0.08); }
+    .problem-card.right .card-tag  { color: var(--gold); border-color: rgba(201,169,110,0.3); }
+    .problem-card h3 { font-size: 24px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .problem-card p  { font-size: 15px; color: var(--text-sub); line-height: 1.7; }
+
+    /* ─── WHAT IS IT ─── */
+    #whatitis { border-top: 1px solid var(--border); }
+    .whatitis-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .whatitis-content h2 { font-size: clamp(32px,4vw,52px); margin-bottom: 24px; letter-spacing: -0.03em; }
+    .whatitis-content p { font-size: 16px; line-height: 1.75; color: var(--text-sub); margin-bottom: 20px; }
+
+    .offer-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .offer-card::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 200px; height: 200px;
+      background: radial-gradient(ellipse at top right, rgba(201,169,110,0.06) 0%, transparent 60%);
+    }
+    .hw-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 32px; }
+    .hw-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 24px; }
+    .hw-item:last-child { margin-bottom: 0; }
+    .hw-icon {
+      width: 36px; height: 36px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(201,169,110,0.2);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .hw-text strong { display: block; font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; font-family: var(--font-display); }
+    .hw-text span   { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+    .hw-divider { height: 1px; background: var(--border); margin: 28px 0 24px; }
+
+    /* ─── CAPABILITIES ─── */
+    #capabilities { border-top: 1px solid var(--border); background: var(--bg); }
+    .caps-header { max-width: 600px; margin-bottom: 72px; }
+    .caps-header h2 { font-size: clamp(32px,4.5vw,58px); line-height: 1.0; letter-spacing: -0.035em; margin-bottom: 20px; }
+    .caps-header p { font-size: 16px; color: var(--text-sub); }
+    .caps-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 2px; }
+    .cap-item {
+      background: var(--bg2); padding: 48px 40px;
+      position: relative; overflow: hidden; transition: background 0.3s;
+    }
+    .cap-item:hover { background: var(--bg3); }
+    .cap-item::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 1px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .cap-item:hover::before { opacity: 0.5; }
+    .cap-number { font-family: var(--font-display); font-size: 11px; font-weight: 700; color: var(--gold); opacity: 0.5; letter-spacing: 0.1em; margin-bottom: 20px; }
+    .cap-item h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; line-height: 1.2; }
+    .cap-item p  { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+    .cap-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .cap-tag { font-size: 11px; color: var(--text-muted); background: rgba(255,255,255,0.04); border: 1px solid var(--border); padding: 4px 10px; border-radius: 100px; }
+
+    /* ─── ROOM SECTION ─── */
+    #theroom { border-top: 1px solid var(--border); background: var(--bg2); }
+
+    /* ─── PROOF ─── */
+    #proof { border-top: 1px solid var(--border); }
+    .proof-header { text-align: center; margin-bottom: 72px; }
+    .proof-header h2 { font-size: clamp(32px,4vw,52px); letter-spacing: -0.03em; }
+    .proof-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+    .proof-card {
+      background: var(--bg2); padding: 40px 36px;
+      position: relative; overflow: hidden; transition: transform 0.3s;
+    }
+    .proof-card:hover { transform: translateY(-4px); }
+    .proof-card::before {
+      content: '"';
+      position: absolute; top: -10px; left: 28px;
+      font-family: var(--font-display); font-size: 120px;
+      color: var(--gold); opacity: 0.06; line-height: 1; pointer-events: none;
+    }
+    .proof-quote { font-size: 20px; font-weight: 700; font-family: var(--font-display); line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 28px; color: var(--text); }
+    .proof-author { display: flex; align-items: center; gap: 14px; }
+    .author-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--gold-dim); border: 1px solid rgba(201,169,110,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 700; font-size: 14px;
+      color: var(--gold); flex-shrink: 0;
+    }
+    .author-info strong { display: block; font-size: 14px; font-weight: 600; color: var(--text); }
+    .author-info span   { font-size: 12px; color: var(--gold); opacity: 0.8; }
+
+    /* ─── HOW IT WORKS ─── */
+    #howitworks { border-top: 1px solid var(--border); }
+    .hiw-header { max-width: 560px; margin-bottom: 80px; }
+    .hiw-header h2 { font-size: clamp(32px,4.5vw,56px); letter-spacing: -0.035em; margin-bottom: 16px; }
+    .hiw-header p { font-size: 16px; color: var(--text-sub); }
+    .steps {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 0; position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute; top: 40px; left: 80px; right: 80px; height: 1px;
+      background: linear-gradient(to right, var(--border), rgba(201,169,110,0.3), var(--border));
+    }
+    .step { padding: 40px 40px 40px 0; position: relative; }
+    .step-num {
+      width: 80px; height: 80px;
+      background: var(--bg2); border: 1px solid var(--border-bright); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--gold);
+      margin-bottom: 28px; position: relative; z-index: 1;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .step:hover .step-num { background: var(--gold-dim); border-color: rgba(201,169,110,0.4); }
+    .step h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .step p  { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+    /* ─── REQUIREMENTS ─── */
+    #requirements { border-top: 1px solid var(--border); background: var(--bg2); }
+
+    /* ─── CTA ─── */
+    #apply {
+      border-top: 1px solid var(--border);
+      background: var(--bg2);
+      padding: 140px 40px;
+    }
+    .apply-inner { max-width: 760px; margin: 0 auto; }
+    .apply-headline { font-size: clamp(40px,5.5vw,72px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.0; margin-bottom: 20px; }
+    .apply-headline em { font-style: normal; color: var(--gold); }
+    .apply-sub { font-size: 17px; color: var(--text-sub); line-height: 1.65; margin-bottom: 16px; }
+    .spots-warning { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: #D94F3D; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 48px; }
+
+    .form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+    .field input, .field textarea, .field select {
+      background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); font-family: var(--font-body); font-size: 15px;
+      padding: 16px 20px; outline: none; transition: border-color 0.2s;
+      border-radius: 0; -webkit-appearance: none;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: rgba(240,237,232,0.2); }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: rgba(201,169,110,0.4); }
+    .field textarea { resize: none; height: 100px; line-height: 1.6; }
+    .field select { cursor: pointer; }
+    .field select option { background: var(--bg2); }
+
+    .form-submit { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 8px; }
+    .btn-submit {
+      background: var(--gold); color: #0A0A0A;
+      font-family: var(--font-display); font-size: 13px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 18px 40px; border: none; cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s, box-shadow 0.2s;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(201,169,110,0.2); }
+    .btn-submit:active { transform: translateY(0); }
+    .form-note { font-size: 12px; color: var(--text-muted); max-width: 280px; line-height: 1.6; margin-bottom: 8px; }
+    .form-price { font-size: 13px; color: var(--text-muted); letter-spacing: 0.02em; }
+    .form-price strong { color: var(--gold); font-weight: 700; }
+    .form-success { display: none; text-align: center; padding: 60px 40px; background: var(--bg); border: 1px solid rgba(201,169,110,0.2); }
+    .form-success.visible { display: block; }
+    .form-success h3 { font-size: 32px; margin-bottom: 12px; color: var(--gold); }
+    .form-success p { font-size: 16px; color: var(--text-sub); }
+
+    footer { border-top: 1px solid var(--border); padding: 48px 40px; display: flex; align-items: center; justify-content: space-between; }
+    .footer-logo { font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); opacity: 0.7; }
+    .footer-note { font-size: 12px; color: var(--text-muted); }
+
+    .fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      section { padding: 80px 24px; }
+      #apply { padding: 100px 24px; }
+      footer { padding: 40px 24px; flex-direction: column; gap: 16px; text-align: center; }
+      .hero-inner { grid-template-columns: 1fr; gap: 60px; padding: 0 24px; text-align: center; }
+      .hero-eyebrow { justify-content: center; }
+      .hero-sub { max-width: 100%; }
+      .hero-actions { justify-content: center; }
+      .pain-grid { grid-template-columns: 1fr; }
+      .problem-grid { grid-template-columns: 1fr; }
+      .whatitis-inner { grid-template-columns: 1fr; gap: 48px; }
+      .caps-grid { grid-template-columns: 1fr; }
+      .proof-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .steps::before { display: none; }
+      .step { padding: 0 0 40px 0; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-submit { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Imperio Agéntico</div>
+    <a href="#apply" class="nav-cta">Aplicar al círculo →</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Círculo interno de Imperio Digital</div>
+        <h1 class="hero-headline">
+          Tu equipo de<br/>
+          agentes IA.<br/>
+          <em>Instalado. Corriendo.</em>
+        </h1>
+        <p class="hero-sub">
+          No es un curso. No es un SaaS. Es tu infraestructura agéntica montada en tu negocio — con Max y Benja, dentro de una comunidad de founders que ya operan diferente.
+        </p>
+        <div class="hero-actions">
+          <a href="#apply" class="btn-primary">Aplicar al círculo</a>
+          <span class="hero-spots">
+            <span class="spots-dot"></span>
+            Cupos limitados — $1,500 USD/mes
+          </span>
+        </div>
+      </div>
+
+      <!-- Agent Hub Visual -->
+      <div class="hero-visual">
+        <div class="agent-hub">
+          <div class="hub-ring hub-ring-1"></div>
+          <div class="hub-ring hub-ring-2"></div>
+          <div class="hub-ring hub-ring-3"></div>
+          <div class="hub-center">🤖</div>
+          <div class="agent-card agent-card-1">
+            <span class="adot"></span> Agente de <span>Ventas</span> — activo
+          </div>
+          <div class="agent-card agent-card-2">
+            <span class="adot yellow"></span> <span>Follow-up</span> enviado
+          </div>
+          <div class="agent-card agent-card-3">
+            <span class="adot"></span> Agente de <span>Operaciones</span> — activo
+          </div>
+          <div class="agent-card agent-card-4">
+            <span class="adot yellow"></span> <span>Reporte</span> generado
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUIÉN -->
+  <section id="roles" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 100px 40px;">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:64px;" class="fade-up">
+        <div class="gold-line" style="margin:0 auto 24px;"></div>
+        <span class="label">Para quién es</span>
+        <h2 style="font-size:clamp(36px,5vw,60px); margin-bottom:20px;">Founders B2B que ya venden<br/>y quieren <em style="color:var(--gold);font-style:normal;">operar diferente.</em></h2>
+        <p style="color:var(--text-sub); font-size:17px; max-width:520px; margin:0 auto; line-height:1.7;">Un equipo de agentes para cada cuello de botella. Vos elegís por dónde empezar.</p>
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:16px;" class="fade-up">
+        <div style="background:var(--bg3); border:1px solid var(--border); border-radius:6px; padding:28px 24px; transition: border-color 0.2s;" onmouseover="this.style.borderColor='rgba(201,169,110,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)'">
+          <div style="font-size:28px; margin-bottom:14px;">🏢</div>
+          <h3 style="font-size:18px; font-family:var(--font-display); font-weight:700; margin-bottom:10px; letter-spacing:-0.02em;">Operaciones</h3>
+          <p style="color:var(--text-muted); font-size:13px; line-height:1.65;">Coordina equipo, agenda reuniones, genera reportes. Todo corriendo sin que muevas un dedo.</p>
+        </div>
+        <div style="background:var(--bg3); border:1px solid var(--border); border-radius:6px; padding:28px 24px; transition: border-color 0.2s;" onmouseover="this.style.borderColor='rgba(201,169,110,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)'">
+          <div style="font-size:28px; margin-bottom:14px;">🤝</div>
+          <h3 style="font-size:18px; font-family:var(--font-display); font-weight:700; margin-bottom:10px; letter-spacing:-0.02em;">Ventas</h3>
+          <p style="color:var(--text-muted); font-size:13px; line-height:1.65;">Follow-up de leads, responde consultas, agenda demos. Nadie se cae del pipeline por falta de seguimiento.</p>
+        </div>
+        <div style="background:var(--bg3); border:1px solid var(--border); border-radius:6px; padding:28px 24px; transition: border-color 0.2s;" onmouseover="this.style.borderColor='rgba(201,169,110,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)'">
+          <div style="font-size:28px; margin-bottom:14px;">📣</div>
+          <h3 style="font-size:18px; font-family:var(--font-display); font-weight:700; margin-bottom:10px; letter-spacing:-0.02em;">Marketing</h3>
+          <p style="color:var(--text-muted); font-size:13px; line-height:1.65;">Crea contenido, redacta emails, gestiona campañas con tu voz. Todos los días. Sin pedirle nada.</p>
+        </div>
+        <div style="background:var(--bg3); border:1px solid var(--border); border-radius:6px; padding:28px 24px; transition: border-color 0.2s;" onmouseover="this.style.borderColor='rgba(201,169,110,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)'">
+          <div style="font-size:28px; margin-bottom:14px;">⚡</div>
+          <h3 style="font-size:18px; font-family:var(--font-display); font-weight:700; margin-bottom:10px; letter-spacing:-0.02em;">Automatizaciones</h3>
+          <p style="color:var(--text-muted); font-size:13px; line-height:1.65;">Conecta tus apps, elimina tareas repetitivas, construye flujos que trabajan solos.</p>
+        </div>
+        <div style="background:var(--bg3); border:1px solid var(--border); border-radius:6px; padding:28px 24px; transition: border-color 0.2s;" onmouseover="this.style.borderColor='rgba(201,169,110,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)'">
+          <div style="font-size:28px; margin-bottom:14px;">💬</div>
+          <h3 style="font-size:18px; font-family:var(--font-display); font-weight:700; margin-bottom:10px; letter-spacing:-0.02em;">Atención al Cliente</h3>
+          <p style="color:var(--text-muted); font-size:13px; line-height:1.65;">WhatsApp, Telegram, email — con tu voz y tu tono. Clientes atendidos en segundos, 24/7.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem">
+    <div class="container">
+      <div class="gold-line"></div>
+      <span class="label">El problema</span>
+      <h2 class="problem-headline fade-up">
+        Estás usando la IA<br/><em>de la manera equivocada.</em>
+      </h2>
+      <p style="font-size:17px;color:var(--text-sub);margin-top:24px;max-width:560px;line-height:1.7;" class="fade-up">
+        No es culpa tuya. El mercado te vendió herramientas cuando lo que necesitabas era un equipo.
+      </p>
+
+      <div class="pain-grid fade-up">
+        <div class="pain-item">
+          <div class="pain-icon">🧩</div>
+          <div>
+            <strong>Fragmentación de herramientas</strong>
+            <p>10 apps que no se hablan. Zapier conectando parches. Un ecosistema que parece integrado pero es un castillo de naipes.</p>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">🤖</div>
+          <div>
+            <strong>IA que no ejecuta nada</strong>
+            <p>ChatGPT, Gemini, Copilot — te dan respuestas bonitas y después tenés que ejecutar todo vos. Son chatbots glorificados. Eso no es un equipo.</p>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">💸</div>
+          <div>
+            <strong>La trampa del $15/hora</strong>
+            <p>Sos founder. Cobrás caro. Y pasás horas haciendo tareas que debería hacer alguien más. Tu cabeza vale $500/hora. No la gastés en follow-ups.</p>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">🔧</div>
+          <div>
+            <strong>Automatizaste algo. Se rompió.</strong>
+            <p>Cambió un proceso y todo falló. Los agentes convencionales son frágiles. Terminás arreglando más de lo que automatizan.</p>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">🏝️</div>
+          <div>
+            <strong>Aprendés solo, sin contexto</strong>
+            <p>Los cursos te dan teoría. Pero tu negocio es específico. Sin alguien que ya pasó por lo mismo, cada problema lo resolvés desde cero.</p>
+          </div>
+        </div>
+        <div class="pain-item pain-item--highlight">
+          <div class="pain-icon">🔥</div>
+          <div>
+            <strong>La revolución agéntica ya arrancó</strong>
+            <p>Los founders que monten su infraestructura de agentes en 2025-2026 van a operar a un costo radicalmente menor que su competencia. La ventana está abierta ahora.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="problem-grid">
+        <div class="problem-card wrong fade-up">
+          <span class="card-tag">Lo que tenés hoy</span>
+          <h3>Un chatbot que responde.</h3>
+          <p>Le preguntás. Te responde. Lo cerrás. Volvés a trabajar solo. No recuerda nada. No conoce tu negocio. No ejecuta nada. Sos vos el operador.</p>
+        </div>
+        <div class="problem-card right fade-up">
+          <span class="card-tag">Lo que construimos juntos</span>
+          <h3>Un equipo que ejecuta.</h3>
+          <p>Agentes que conocen tu negocio de memoria. Responden mensajes, crean contenido, mueven leads, generan reportes. No esperan instrucciones. Ya están trabajando.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT IS IT -->
+  <section id="whatitis">
+    <div class="container">
+      <div class="whatitis-inner">
+        <div class="whatitis-content fade-up">
+          <div class="gold-line"></div>
+          <span class="label">Qué es</span>
+          <h2>Done-with-you.<br/>No done-for-you.</h2>
+          <p>No es un servicio de setup que te entrega algo y desaparece. Es un círculo donde Max y Benja instalan tu infraestructura agéntica, te acompañan mes a mes y te rodean de founders que ya operan así.</p>
+          <p>Hacemos el kickoff, mapeamos tus procesos, configuramos tus agentes y los ponemos en producción. Vos no tocás una terminal. Y no te quedás solo.</p>
+          <p style="color:var(--gold); font-size:15px; font-weight:600;">Lo más poderoso no es la tecnología. Es el cuarto.</p>
+        </div>
+        <div class="offer-card fade-up">
+          <div class="hw-label">Lo que incluye la membresía — $1,500 USD/mes</div>
+          <div class="hw-item">
+            <div class="hw-icon">🤖</div>
+            <div class="hw-text">
+              <strong>Tu infraestructura agéntica instalada</strong>
+              <span>Kickoff, mapeo de procesos y setup completo. Tus 3–5 agentes clave en producción desde el día uno.</span>
+            </div>
+          </div>
+          <div class="hw-item">
+            <div class="hw-icon">🎯</div>
+            <div class="hw-text">
+              <strong>1:1 mensual con Max o Benja</strong>
+              <span>Una sesión privada para optimizar, expandir y iterar tus agentes según cómo evoluciona tu negocio.</span>
+            </div>
+          </div>
+          <div class="hw-item">
+            <div class="hw-icon">🏠</div>
+            <div class="hw-text">
+              <strong>Grupal mensual con el círculo</strong>
+              <span>Founders B2B resolviendo los mismos problemas que vos. Lo que uno aprende, lo aprenden todos.</span>
+            </div>
+          </div>
+          <div class="hw-item">
+            <div class="hw-icon">💬</div>
+            <div class="hw-text">
+              <strong>Chat privado con el equipo</strong>
+              <span>Acceso directo a Max, Benja y la comunidad. Sin tickets. Sin esperar. Respuesta real.</span>
+            </div>
+          </div>
+          <div class="hw-item">
+            <div class="hw-icon">🚀</div>
+            <div class="hw-text">
+              <strong>Acceso completo a Imperio Digital</strong>
+              <span>Toda la comunidad, cursos y sesiones en vivo. El contexto de automatización e IA que necesitás para escalar.</span>
+            </div>
+          </div>
+          <div class="hw-divider"></div>
+          <div style="background: rgba(201,169,110,0.06); border: 1px solid rgba(201,169,110,0.2); padding: 16px 20px; border-radius: 4px;">
+            <div style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:8px;">Garantía</div>
+            <p style="font-size:13px; color:var(--text-muted); line-height:1.6;">Si en 90 días no cerrás al menos 1 cliente nuevo atribuible a los agentes que montamos — trabajamos 90 días más con vos, gratis.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section id="capabilities">
+    <div class="container">
+      <div class="caps-header fade-up">
+        <div class="gold-line"></div>
+        <span class="label">Qué hacen los agentes</span>
+        <h2>No sugieren.<br/>Ejecutan.</h2>
+        <p>Cuatro formas en que tus agentes cambian cómo operás desde el día uno.</p>
+      </div>
+      <div class="caps-grid">
+        <div class="cap-item fade-up">
+          <div class="cap-number">01</div>
+          <h3>Follow-up que nunca falla</h3>
+          <p>Ningún lead se enfría por falta de seguimiento. Tu agente detecta oportunidades, retoma conversaciones y mueve el pipeline — sin que vos estés mirando.</p>
+          <div class="cap-tags">
+            <span class="cap-tag">CRM</span><span class="cap-tag">WhatsApp</span><span class="cap-tag">Email</span>
+          </div>
+        </div>
+        <div class="cap-item fade-up">
+          <div class="cap-number">02</div>
+          <h3>Contenido y marketing sin parar</h3>
+          <p>Posts, emails, guiones, copys — con tu voz y tu estilo. Tu agente conoce tu marca mejor que cualquier freelancer. Y trabaja los 365 días del año.</p>
+          <div class="cap-tags">
+            <span class="cap-tag">Redes sociales</span><span class="cap-tag">Email campaigns</span><span class="cap-tag">Copywriting</span>
+          </div>
+        </div>
+        <div class="cap-item fade-up">
+          <div class="cap-number">03</div>
+          <h3>Operaciones sin fricción</h3>
+          <p>Coordina reuniones, genera reportes, responde mensajes con tu voz. Tu equipo siempre sabe qué hacer. Vos decidís. El agente ejecuta.</p>
+          <div class="cap-tags">
+            <span class="cap-tag">Telegram</span><span class="cap-tag">Calendar</span><span class="cap-tag">Reportes</span>
+          </div>
+        </div>
+        <div class="cap-item fade-up">
+          <div class="cap-number">04</div>
+          <h3>Inteligencia de negocio proactiva</h3>
+          <p>Analiza métricas, consolida datos, detecta patrones. Cada semana un resumen de lo que importa — sin pedirlo. Decisiones más rápidas, menos tiempo mirando dashboards.</p>
+          <div class="cap-tags">
+            <span class="cap-tag">Analytics</span><span class="cap-tag">Alertas</span><span class="cap-tag">KPIs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE ROOM -->
+  <section id="theroom">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;" class="fade-up">
+        <div>
+          <div class="gold-line"></div>
+          <span class="label">El diferencial real</span>
+          <h2 style="font-size:clamp(32px,4vw,52px); margin-bottom:24px;">No es la tecnología.<br/><em style="color:var(--gold);font-style:normal;">Es el cuarto.</em></h2>
+          <p style="color:var(--text-sub); font-size:16px; line-height:1.75; margin-bottom:28px;">Cualquiera puede instalar un agente. Lo que no se puede copiar es estar rodeado de founders que ya resolvieron los mismos problemas que vos — y que comparten lo que funciona sin filtros.</p>
+          <p style="color:var(--text-sub); font-size:16px; line-height:1.75; margin-bottom:40px;">Cuando estás en el círculo, el aprendizaje es 10x más rápido que cualquier curso. Un founder resuelve algo en su negocio el martes. Vos lo aplicás el miércoles.</p>
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            <div style="display:flex; gap:16px; align-items:flex-start;">
+              <span style="color:var(--gold); font-size:20px; margin-top:2px;">🧠</span>
+              <div>
+                <strong style="display:block; margin-bottom:4px;">Conocimiento colectivo</strong>
+                <span style="color:var(--text-muted); font-size:14px;">Lo que uno aprende en su negocio, lo aprenden todos en el círculo.</span>
+              </div>
+            </div>
+            <div style="display:flex; gap:16px; align-items:flex-start;">
+              <span style="color:var(--gold); font-size:20px; margin-top:2px;">🔥</span>
+              <div>
+                <strong style="display:block; margin-bottom:4px;">Solo founders B2B que ya venden</strong>
+                <span style="color:var(--text-muted); font-size:14px;">No hay principiantes. Todos tienen oferta validada y el mismo nivel de exigencia.</span>
+              </div>
+            </div>
+            <div style="display:flex; gap:16px; align-items:flex-start;">
+              <span style="color:var(--gold); font-size:20px; margin-top:2px;">⚡</span>
+              <div>
+                <strong style="display:block; margin-bottom:4px;">Acceso directo a Max y Benja</strong>
+                <span style="color:var(--text-muted); font-size:14px;">Sin intermediarios. Cuando algo falla o querés escalar, están ahí.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:center; align-items:center;">
+          <div style="background:var(--bg3); border:1px solid var(--border); border-radius:8px; padding:40px 36px; max-width:360px; width:100%;">
+            <div style="font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:24px;">El círculo ahora mismo</div>
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div style="display:flex; align-items:center; gap:14px; padding:12px 16px; background:var(--bg2); border-radius:6px;">
+                <div style="width:32px;height:32px;border-radius:50%;background:var(--gold-dim);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gold);">A</div>
+                <div><strong style="font-size:13px;display:block;">Agente de ventas</strong><span style="font-size:11px;color:#00FF88;">● Corriendo</span></div>
+              </div>
+              <div style="display:flex; align-items:center; gap:14px; padding:12px 16px; background:var(--bg2); border-radius:6px;">
+                <div style="width:32px;height:32px;border-radius:50%;background:var(--gold-dim);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gold);">B</div>
+                <div><strong style="font-size:13px;display:block;">Agente de operaciones</strong><span style="font-size:11px;color:#00FF88;">● Corriendo</span></div>
+              </div>
+              <div style="display:flex; align-items:center; gap:14px; padding:12px 16px; background:var(--bg2); border-radius:6px;">
+                <div style="width:32px;height:32px;border-radius:50%;background:var(--gold-dim);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gold);">C</div>
+                <div><strong style="font-size:13px;display:block;">Agente de marketing</strong><span style="font-size:11px;color:var(--gold);">● Generando contenido</span></div>
+              </div>
+            </div>
+            <div style="margin-top:28px; padding-top:20px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted); text-align:center;">
+              Mientras los founders duermen, sus agentes trabajan.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="howitworks" style="border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="hiw-header fade-up">
+        <div class="gold-line"></div>
+        <span class="label">Cómo funciona</span>
+        <h2>Cuatro pasos.<br/>Luego tus agentes trabajan solos.</h2>
+        <p>No tocás una terminal. Max o Benja se encargan de todo.</p>
+      </div>
+      <div class="steps">
+        <div class="step fade-up">
+          <div class="step-num">01</div>
+          <h3>Kickoff call</h3>
+          <p>30–45 minutos. Mapeamos tus procesos, identificamos tus 3–5 agentes clave y planificamos qué automatizar primero. Vos decís qué querés — nosotros nos encargamos del resto.</p>
+        </div>
+        <div class="step fade-up">
+          <div class="step-num">02</div>
+          <h3>Setup en vivo</h3>
+          <p>1–2 horas. Max o Benja configuran todo — email, calendario, CRM, WhatsApp, Telegram. Tus agentes van a producción el mismo día.</p>
+        </div>
+        <div class="step fade-up">
+          <div class="step-num">03</div>
+          <h3>14 días de hypercare</h3>
+          <p>Ajustamos workflows, expandimos lo que funciona, resolvemos edge cases. Canal privado directo con el equipo para cualquier cosa que surja.</p>
+        </div>
+      </div>
+      <div class="steps" style="margin-top:2px;">
+        <div class="step fade-up" style="grid-column:1/2;">
+          <div class="step-num">04</div>
+          <h3>Ongoing mensual</h3>
+          <p>1:1 con Max o Benja, grupal con el círculo, y tus agentes siempre actualizados cuando cambien tus procesos. No es un setup y chau.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUIREMENTS -->
+  <section id="requirements">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start;" class="fade-up">
+        <div>
+          <div class="gold-line"></div>
+          <span class="label">Requisitos de entrada</span>
+          <h2 style="font-size:clamp(28px,3.5vw,46px); margin-bottom:24px;">Esto no es para todos.<br/>Y está bien.</h2>
+          <p style="color:var(--text-sub); font-size:16px; line-height:1.75; margin-bottom:32px;">Imperio Agéntico es un espacio chico y selectivo. Si estás arrancando, Imperio Digital es tu lugar hasta que tu negocio esté listo para esto.</p>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; gap:12px; align-items:center;">
+              <span style="color:var(--gold); font-size:18px;">✓</span>
+              <span style="font-size:15px;"><strong>10–30k USD/mes</strong> de facturación</span>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center;">
+              <span style="color:var(--gold); font-size:18px;">✓</span>
+              <span style="font-size:15px;"><strong>Oferta validada</strong> — ya estás vendiendo algo</span>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center;">
+              <span style="color:var(--gold); font-size:18px;">✓</span>
+              <span style="font-size:15px;">Alguien en el equipo que pueda ser <strong>"dueño de sistemas"</strong></span>
+            </div>
+          </div>
+          <div style="margin-top:28px; padding:20px 24px; border:1px solid var(--border); background:var(--bg3); border-radius:4px;">
+            <p style="font-size:13px; color:var(--text-muted); line-height:1.6;">No necesitás saber de tecnología. Tu "dueño de sistemas" puede ser alguien de operaciones o admin — no tiene que tocar código.</p>
+          </div>
+        </div>
+        <div>
+          <div class="gold-line"></div>
+          <span class="label">Garantía</span>
+          <h2 style="font-size:clamp(28px,3.5vw,46px); margin-bottom:24px;">90 días.<br/>O seguimos gratis.</h2>
+          <p style="color:var(--text-sub); font-size:16px; line-height:1.75; margin-bottom:32px;">Si cumplís el plan y en 90 días no cerrás al menos 1 cliente nuevo atribuible a los agentes que montamos — trabajamos 90 días más con vos. Sin preguntas.</p>
+          <div style="padding:24px 28px; background:rgba(201,169,110,0.06); border:1px solid rgba(201,169,110,0.2); border-radius:4px;">
+            <p style="font-size:13px; color:var(--text-sub); line-height:1.7;">No vendemos un setup y desaparecemos. Nos interesa que funcione porque el círculo vive de que sus miembros crezcan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section id="proof" style="background: var(--bg2);">
+    <div class="container">
+      <div class="proof-header fade-up">
+        <div class="gold-line" style="margin:0 auto 24px;"></div>
+        <span class="label" style="display:block; margin-bottom:16px;">Founders que ya operan diferente</span>
+        <h2>Dejaron de trabajar solos.<br/>Sus agentes trabajan por ellos.</h2>
+      </div>
+      <div class="proof-grid">
+        <div class="proof-card fade-up">
+          <p class="proof-quote">"Recuperé 12 horas semanales que estaba perdiendo en follow-ups manuales."</p>
+          <div class="proof-author">
+            <div class="author-avatar">M</div>
+            <div class="author-info">
+              <strong>Martín R.</strong>
+              <span>Agencia de automatización B2B</span>
+            </div>
+          </div>
+        </div>
+        <div class="proof-card fade-up">
+          <p class="proof-quote">"En 48 horas teníamos 3 agentes corriendo. No toqué una terminal."</p>
+          <div class="proof-author">
+            <div class="author-avatar">A</div>
+            <div class="author-info">
+              <strong>Ana P.</strong>
+              <span>Consultora de marketing digital</span>
+            </div>
+          </div>
+        </div>
+        <div class="proof-card fade-up">
+          <p class="proof-quote">"El cuarto vale más que el setup. Los otros founders me ahorran semanas de prueba y error."</p>
+          <div class="proof-author">
+            <div class="author-avatar">C</div>
+            <div class="author-info">
+              <strong>Carlos M.</strong>
+              <span>SaaS para pymes latam</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLY CTA -->
+  <section id="apply">
+    <div class="apply-inner">
+      <div class="fade-up">
+        <div class="gold-line"></div>
+        <span class="label">Aplicar al círculo</span>
+        <h2 class="apply-headline">
+          Cupos limitados.<br/>
+          <em>¿Uno es tuyo?</em>
+        </h2>
+        <p class="apply-sub">Cada onboarding es manual, personalizado y hecho a medida. Por eso mantenemos el círculo chico. Te contactamos en 48 horas para ver si hay fit.</p>
+        <div class="spots-warning">
+          <span class="spots-dot"></span>
+          Cupos limitados — sin garantía de reapertura inmediata
+        </div>
+      </div>
+
+      <div class="fade-up">
+        <form class="form" id="applyForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Nombre completo</label>
+              <input type="text" id="name" name="name" placeholder="Ej. Martín García" required />
+            </div>
+            <div class="field">
+              <label for="email">Tu email</label>
+              <input type="email" id="email" name="email" placeholder="vos@empresa.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="revenue">Facturación mensual aprox.</label>
+              <select id="revenue" name="revenue" required>
+                <option value="" disabled selected>Elegí una opción</option>
+                <option value="<10k">Menos de $10k/mes</option>
+                <option value="10-30k">$10k – $30k/mes</option>
+                <option value="30-100k">$30k – $100k/mes</option>
+                <option value=">100k">Más de $100k/mes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="industry">Industria / tipo de negocio</label>
+              <input type="text" id="industry" name="industry" placeholder="Ej. Agencia de marketing, SaaS, consultoría" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="bottleneck">¿Cuál es tu mayor cuello de botella operativo hoy?</label>
+            <textarea id="bottleneck" name="bottleneck" placeholder="Ej. Follow-up de leads, generación de contenido, coordinación de equipo..." required></textarea>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn-submit">APLICAR AL CÍRCULO →</button>
+            <div>
+              <p class="form-note">Te contactamos en 48 horas. Sin spam. Solo si hay fit real.</p>
+              <p class="form-price"><strong>$1,500 USD/mes</strong> — todo incluido.<br/>Garantía de 90 días o trabajamos gratis.</p>
+            </div>
+          </div>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <h3>Listo. 🌱</h3>
+          <p>Recibimos tu aplicación.<br/>Te contactamos en las próximas 48 horas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Imperio Agéntico</div>
+    <p class="footer-note">Círculo interno de Imperio Digital · Founders B2B que operan diferente.</p>
+  </footer>
+
+  <script>
+    // Role cycle not needed here — removed
+    // Fade-up observer
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const siblings = entry.target.parentElement.querySelectorAll('.fade-up');
+          let delay = 0;
+          siblings.forEach((sib, idx) => { if (sib === entry.target) delay = idx * 80; });
+          setTimeout(() => { entry.target.classList.add('visible'); }, delay);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // Form
+    const form = document.getElementById('applyForm');
+    const successEl = document.getElementById('formSuccess');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const bottleneck = form.bottleneck.value.trim();
+      if (!name || !email || !bottleneck) {
+        [form.name, form.email, form.bottleneck].forEach(f => {
+          if (!f.value.trim()) {
+            f.style.borderColor = 'rgba(217,79,61,0.6)';
+            setTimeout(() => f.style.borderColor = '', 2000);
+          }
+        });
+        return;
+      }
+      const entry = { name, email, revenue: form.revenue.value, industry: form.industry.value, bottleneck, timestamp: new Date().toISOString() };
+      const existing = JSON.parse(localStorage.getItem('ia_applications') || '[]');
+      existing.push(entry);
+      localStorage.setItem('ia_applications', JSON.stringify(existing));
+      form.style.display = 'none';
+      successEl.classList.add('visible');
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const t = document.querySelector(link.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Nav on scroll
+    const navEl = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navEl.style.background = 'rgba(10,10,10,0.96)';
+        navEl.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+      } else {
+        navEl.style.background = '';
+        navEl.style.borderBottom = '';
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
